@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#b0245c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Тренировки" />
+  <title>Тренировки</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <div id="installHint" class="install" hidden>
+      <b>Добавить на экран «Домой»</b>
+      iPhone: Поделиться → На экран «Домой». Android: меню браузера → Установить / Добавить.
+    </div>
+
+    <section id="s-home" class="screen on">
+      <h1>Тренировки</h1>
+      <div class="sub" id="homeSub"></div>
+      <div class="hero" id="hero">
+        <div class="label">Осталось занятий</div>
+        <div class="big" id="left">—</div>
+        <div class="hint" id="heroHint"></div>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="n" id="paidN">—</div><div class="l">оплачено</div></div>
+        <div class="stat"><div class="n" id="doneN">—</div><div class="l">проведено</div></div>
+        <div class="stat"><div class="n" id="offN">—</div><div class="l">списано</div></div>
+        <div class="stat"><div class="n" id="monthN">—</div><div class="l">в этом месяце</div></div>
+      </div>
+      <button class="primary" id="addToday">Отметить сегодня</button>
+      <div class="row-btns">
+        <button class="ghost" data-go="visits">Другая дата</button>
+        <button class="ghost" data-go="pay">Оплата</button>
+      </div>
+      <div class="card">
+        <h2>По месяцам</h2>
+        <div class="month-bar" id="bars"></div>
+      </div>
+      <div class="card" id="lastCard"></div>
+    </section>
+
+    <section id="s-visits" class="screen">
+      <h1>Посещения</h1>
+      <div class="card">
+        <form id="visitForm">
+          <label>Дата тренировки</label>
+          <input type="date" name="date" required />
+          <button class="primary" type="submit">Добавить</button>
+        </form>
+      </div>
+      <div class="card" id="visitList"></div>
+    </section>
+
+    <section id="s-pay" class="screen">
+      <h1>Оплаты и списания</h1>
+      <div class="card">
+        <h2>Новая оплата</h2>
+        <form id="payForm">
+          <label>Дата</label>
+          <input type="date" name="date" required />
+          <label>Сумма, ₽</label>
+          <input type="number" name="amount" inputmode="numeric" min="0" step="1" required />
+          <label>Занятий</label>
+          <input type="number" name="sessions" inputmode="numeric" min="1" step="1" value="12" required />
+          <label>Комментарий</label>
+          <input type="text" name="comment" />
+          <button class="primary" type="submit">Сохранить оплату</button>
+        </form>
+      </div>
+      <div class="card" id="payList"></div>
+      <div class="card">
+        <h2>Списание</h2>
+        <form id="offForm">
+          <label>Дата</label>
+          <input type="date" name="date" required />
+          <label>Занятий</label>
+          <input type="number" name="sessions" inputmode="numeric" min="1" step="1" required />
+          <label>Комментарий</label>
+          <input type="text" name="comment" />
+          <button class="primary" type="submit">Списать</button>
+        </form>
+      </div>
+      <div class="card" id="offList"></div>
+    </section>
+
+    <section id="s-body" class="screen">
+      <h1>Замеры</h1>
+      <div class="card">
+        <form id="mForm">
+          <label>Дата</label>
+          <input type="date" name="date" required />
+          <label>Ягодицы</label>
+          <input type="number" name="glutes" inputmode="decimal" step="0.1" required />
+          <label>Бедро</label>
+          <input type="number" name="thigh" inputmode="decimal" step="0.1" required />
+          <label>Талия</label>
+          <input type="number" name="waist" inputmode="decimal" step="0.1" required />
+          <label>Живот</label>
+          <input type="number" name="belly" inputmode="decimal" step="0.1" required />
+          <button class="primary" type="submit">Сохранить замер</button>
+        </form>
+      </div>
+      <div class="card" id="mDelta"></div>
+      <div class="card" id="mList"></div>
+    </section>
+
+    <section id="s-notes" class="screen">
+      <h1>Заметки</h1>
+      <div class="card">
+        <form id="nForm">
+          <label>С</label>
+          <input type="date" name="from" required />
+          <label>По (необязательно)</label>
+          <input type="date" name="to" />
+          <label>Событие</label>
+          <input type="text" name="event" required />
+          <button class="primary" type="submit">Добавить</button>
+        </form>
+      </div>
+      <div class="card" id="nList"></div>
+      <div class="card">
+        <h2>Данные</h2>
+        <p class="muted">Хранятся в этом браузере. Excel на компьютере сам не обновится.</p>
+        <button class="danger" id="resetBtn" type="button">Сбросить к исходным из таблицы</button>
+      </div>
+    </section>
+  </div>
+
+  <nav class="nav">
+    <button class="on" data-go="home"><span class="ico">⌂</span>Сводка</button>
+    <button data-go="visits"><span class="ico">✓</span>Даты</button>
+    <button data-go="pay"><span class="ico">₽</span>Оплаты</button>
+    <button data-go="body"><span class="ico">◎</span>Замеры</button>
+    <button data-go="notes"><span class="ico">✎</span>Ещё</button>
+  </nav>
+  <div class="toast" id="toast"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
